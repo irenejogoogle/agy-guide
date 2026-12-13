@@ -233,6 +233,33 @@ section.chapter:first-of-type { border-top: 0; margin-top: 0; }
 .track h3 { font-size: 16px; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
 .track p { font-size: 14.5px; line-height: 1.7; }
 
+/* ---------- videos ---------- */
+#videos { scroll-margin-top: 24px; }
+.feat { display: grid; grid-template-columns: min(300px, calc((100vh - 150px) * 9 / 16)) 1fr; gap: 36px; align-items: center; margin-top: 8px; }
+.feat-player { position: relative; aspect-ratio: 9 / 16; border-radius: 20px; overflow: hidden; background: #f1f3f4; box-shadow: 0 12px 36px rgba(60,64,67,.20); }
+.feat-player video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.feat-btn { position: absolute; left: 12px; bottom: 12px; display: inline-flex; align-items: center; gap: 6px; border: 0; cursor: pointer;
+  background: rgba(32,33,36,.82); color: #fff; font: inherit; font-size: 13.5px; font-weight: 700; padding: 8px 14px; border-radius: 999px; }
+.feat-btn:hover, .feat-btn:focus-visible { background: #1a73e8; }
+.feat-btn[hidden] { display: none; }
+.feat-dur { position: absolute; right: 12px; top: 12px; background: rgba(32,33,36,.72); color: #fff; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.feat-who { display: inline-block; background: #e8f0fe; color: #174ea6; font-size: 13px; font-weight: 700; padding: 4px 12px; border-radius: 999px; }
+.feat-title { font-size: 24px; font-weight: 700; line-height: 1.35; margin: 12px 0 6px; color: var(--ink); }
+.feat-product { font-size: 14px; color: var(--ink-3); }
+.feat-points { list-style: none; padding: 0; margin: 18px 0 20px; display: grid; gap: 10px; }
+.feat-points li { position: relative; padding-left: 26px; font-size: 15.5px; line-height: 1.6; color: var(--ink-2); }
+.feat-points li:before { content: ''; position: absolute; left: 4px; top: 9px; width: 10px; height: 10px; border-radius: 50%; background: #1a73e8; }
+.feat-rel { font-weight: 700; color: #1a73e8; text-decoration: none; font-size: 15px; }
+.feat-more { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--rule-2); font-size: 14px; color: var(--ink-3); }
+.feat-more button { border: 0; background: none; padding: 0 2px; margin: 0 6px; font: inherit; font-size: 14px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.feat-more button:hover { color: #1a73e8; }
+.vid-note { font-size: 13px; color: var(--ink-3); margin-top: 18px; }
+.hero-vids { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 18px 0 22px; padding: 12px 16px; border: 1px solid #d2e3fc; background: #f4f8fe; border-radius: 14px;
+  text-decoration: none; color: var(--ink); font-size: 15px; }
+.hero-vids b { color: #1a73e8; }
+.hero-vids span { color: var(--ink-3); font-size: 13.5px; }
+@media (max-width: 760px) { .feat { grid-template-columns: 1fr; gap: 20px; } .feat-player { width: min(320px, calc((100vh - 140px) * 9 / 16)); margin: 0 auto; } }
+
 /* ---------- what's new ---------- */
 .news { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
 .news li { display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 14px 18px; border-top: 1px solid var(--rule-2); background: var(--surface); align-items: start; }
@@ -1141,9 +1168,26 @@ const contentPack = {
     const extra = {
       ko: {
         navItems: [
-          ['#proof', '모델 성능'], ['#usecases', '활용 사례', [['#overview', '작동 방식']]], ['#surfaces', '제품 구성', [['#features', '핵심 기능']]],
+          ['#videos', '영상으로 보기'], ['#proof', '모델 성능'], ['#usecases', '활용 사례', [['#overview', '작동 방식']]], ['#surfaces', '제품 구성', [['#features', '핵심 기능']]],
           ['#architecture', '구조와 보안'], ['#differentiation', '도입 전 확인할 점'], ['#faq', '자주 묻는 질문'], ['#whatsnew', '최근 업데이트']
         ],
+        vid: {
+          num: '영상으로 보기',
+          title: '24초 영상으로 보는 활용 예시',
+          intro: 'AI 에이전트가 실제로 일하는 흐름을 24초 영상으로 정리했습니다.',
+          heroTitle: '읽을 시간이 없다면, 24초 영상부터',
+          heroGo: '바로 보기 ↓', sound: '🔊 소리 켜기', replay: '↻ 다시 보기', play: '▶ 재생', more: '다른 업무 예시:',
+          heroSub: '업무별 활용 예시 4편 · 소리와 함께 보시면 좋습니다',
+          heroAll: '전체 보기',
+          dur: '0:24', close: '닫기', prev: '이전 영상', next: '다음 영상', nextTip: '잠시 후 다음 영상이 재생됩니다', related: '관련 내용 보기 →',
+          note: '영상 속 데이터, 파일, 회사명은 모두 예시입니다.',
+          items: [
+            { id: 'data', file: 'short_A_data', points: ["엑셀 파일과 한 문장 요청으로 시작", "에이전트가 계획부터 코드 작성, 실행까지", "완성된 대시보드를 브라우저에서 직접 확인"], rel: '#usecases', title: '엑셀이 대시보드로', who: '현업 · 데이터 담당', product: 'Google Antigravity' },
+            { id: 'dev', file: 'short_B_dev', points: ["할 일을 한 문장으로 요청", "코드베이스 분석부터 테스트 작성과 실행까지", "로그인 화면 동작을 브라우저로 확인"], rel: '#features', title: '테스트 코드 작성과 검증', who: '개발자', product: 'Google Antigravity' },
+            { id: 'manager', file: 'short_C_manager', points: ["흩어진 자료를 모아 보고서 초안으로", "업무에 맞게 Gemini 4 모델 선택", "콘솔 중앙 관리와 관리자 정책 적용"], rel: '#architecture', title: '주간 보고 정리', who: '팀장 · 관리자', product: 'Gemini Enterprise' },
+            { id: 'sales', file: 'short_D_sales', points: ["고객 자료를 모아 미팅 브리프로", "예상 질문과 답변 초안까지", "팀이 함께 쓰는 에이전트"], rel: '#architecture', title: '고객 미팅 준비', who: '영업 · 마케팅', product: 'Gemini Enterprise' }
+          ]
+        },
         railNote: '공식 문서 기준 최종 확인 2026년 11월 23일',
         pageTitle: 'Google Antigravity — 제품 개요 및 기업 도입 안내 (Gemini Enterprise)',
         newTab: ' (새 창에서 열림)',
@@ -1277,9 +1321,26 @@ const contentPack = {
       },
       en: {
         navItems: [
-          ['#proof', 'Model performance'], ['#usecases', 'Use cases', [['#overview', 'Workflow']]], ['#surfaces', 'Surfaces', [['#features', 'Capabilities']]],
+          ['#videos', 'Videos'], ['#proof', 'Model performance'], ['#usecases', 'Use cases', [['#overview', 'Workflow']]], ['#surfaces', 'Surfaces', [['#features', 'Capabilities']]],
           ['#architecture', 'Architecture'], ['#differentiation', 'Before you adopt'], ['#faq', 'FAQ'], ['#whatsnew', 'What’s new']
         ],
+        vid: {
+          num: 'Videos',
+          title: 'Use cases in 24-second videos',
+          intro: 'How an AI agent actually gets the work done, in 24 seconds. Captions are in Korean.',
+          heroTitle: 'Short on time? Start with a 24-second video',
+          heroGo: 'Watch ↓', sound: '🔊 Sound on', replay: '↻ Replay', play: '▶ Play', more: 'Other examples:',
+          heroSub: '4 short use-case videos · Korean captions',
+          heroAll: 'See all',
+          dur: '0:24', close: 'Close', prev: 'Previous video', next: 'Next video', nextTip: 'Next video starts shortly', related: 'Read more →',
+          note: 'All data, files and company names shown are examples.',
+          items: [
+            { id: 'data', file: 'short_A_data', points: ["Starts from a spreadsheet and one sentence", "The agent plans, writes the code and runs it", "Checks the finished dashboard in the browser"], rel: '#usecases', title: 'From spreadsheet to dashboard', who: 'Business and data teams', product: 'Google Antigravity' },
+            { id: 'dev', file: 'short_B_dev', points: ["Describe the task in one sentence", "From reading the codebase to writing and running tests", "Checks the login screen in the browser"], rel: '#features', title: 'Writing and running tests', who: 'Developers', product: 'Google Antigravity' },
+            { id: 'manager', file: 'short_C_manager', points: ["Turns scattered material into a report draft", "Pick the Gemini 4 model that fits the task", "Central console management and admin policies"], rel: '#architecture', title: 'Weekly report draft', who: 'Team leads and managers', product: 'Gemini Enterprise' },
+            { id: 'sales', file: 'short_D_sales', points: ["Gathers customer material into a meeting brief", "Drafts likely questions and answers", "Agents the whole team can use"], rel: '#architecture', title: 'Customer meeting prep', who: 'Sales and marketing', product: 'Gemini Enterprise' }
+          ]
+        },
         railNote: 'Checked against official docs on 23 Nov 2026',
         pageTitle: 'Google Antigravity — Product overview & enterprise deployment guide (Gemini Enterprise)',
         newTab: ' (opens in a new tab)',
@@ -1546,6 +1607,7 @@ const ucVisuals = {
         <h1 id="h1">${c.heroTitle}</h1>
         <p class="lead">${c.heroLead}</p>
         <p class="lead-sub">${c.heroLeadSub}</p>
+        ${heroVidsHTML(c)}
         <div class="role-switch" role="group" aria-label="${c.roleLabel}">
           <span class="label">${c.roleLabel}</span>
           ${c.roles.map(r => `<button type="button" class="role-btn" aria-pressed="${activeRole === r.id}" onclick="setRole('${r.id}')">${icon(r.icon, 'ms-sm')}${r.label}</button>`).join('')}
@@ -1589,6 +1651,75 @@ const ucVisuals = {
           </div>
         </details>
       </section>`;
+    }
+
+    /* ---------- videos ---------- */
+    // Which video a visitor sees comes from the email link: ?for=data|dev|manager|sales (or #video-<id>).
+    const VID_PARAM = (() => {
+      const q = new URLSearchParams(window.location.search).get('for');
+      const h = /^#video-(\w+)$/.exec(window.location.hash);
+      return (q || (h && h[1]) || '').toLowerCase();
+    })();
+    // The audience in the link also preselects the matching '어떤 역할로 보시나요?' button.
+    const VID_ROLE = { data: 'biz', dev: 'dev', manager: 'it', sales: 'biz' };
+    if (VID_ROLE[VID_PARAM]) activeRole = VID_ROLE[VID_PARAM];
+    let vidSel = null; let vidObs = null; let vidSeen = {};
+    function vidIndex(c) {
+      if (vidSel === null) { const k = c.vid.items.findIndex(x => x.id === VID_PARAM); vidSel = k >= 0 ? k : 0; }
+      return vidSel;
+    }
+    function heroVidsHTML(c) {
+      const v = c.vid; const x = v.items[vidIndex(c)];
+      return `<a class="hero-vids" href="#videos"><b>▶ ${v.heroTitle}</b><span>${x.title} · ${v.dur}</span><b style="margin-left:auto">${v.heroGo}</b></a>`;
+    }
+    function videosHTML(c) {
+      const v = c.vid; const i = vidIndex(c); const x = v.items[i];
+      return `<section class="chapter" id="videos" aria-labelledby="h-videos">
+        <div class="eyebrow">${v.num}</div><h2 id="h-videos">${v.title}</h2><p class="intro">${v.intro}</p>
+        <div class="feat">
+          <div class="feat-player">
+            <video id="feat-video" muted loop playsinline preload="auto" poster="videos/${x.file}.jpg" aria-label="${x.title}"${reduceMotion ? ' controls' : ' autoplay'}><source src="videos/${x.file}.mp4" type="video/mp4"></video>
+            <span class="feat-dur">${v.dur}</span>
+            <button type="button" class="feat-btn" id="feat-btn" onclick="vidSound()">${v.sound}</button>
+          </div>
+          <div>
+            <span class="feat-who">${x.who}</span>
+            <div class="feat-title">${x.title}</div>
+            <div class="feat-product">${x.product}</div>
+            <ul class="feat-points">${x.points.map(p => `<li>${p}</li>`).join('')}</ul>
+            <a class="feat-rel" href="${x.rel}">${v.related}</a>
+            <div class="feat-more">${v.more}${v.items.map((y, k) => k === i ? '' : `<button type="button" onclick="pickVid(${k})">${y.who}</button>`).join('')}</div>
+          </div>
+        </div>
+        <p class="vid-note">${v.note}</p>
+      </section>`;
+    }
+    function vidCur() { return T().vid.items[vidIndex(T())]; }
+    function setupVidAutoplay() {   // silent video: starts as soon as the page loads and loops (no sound, so browsers allow it)
+      const el = document.getElementById('feat-video'); if (!el || reduceMotion) return;
+      el.muted = true;
+      el.play().then(() => { const id = vidCur().id; if (!vidSeen[id]) { vidSeen[id] = 1; askTrack('video_autoplay', { video: id }); } }).catch(() => {});
+    }
+    // Bring the video to the middle of the screen (used on email links and on '영상으로 보기' links).
+    function centerVid(smooth) {
+      const p = document.querySelector('.feat-player'); if (!p) return;
+      const r = p.getBoundingClientRect(); const header = (document.querySelector('.site-header') || { offsetHeight: 0 }).offsetHeight;
+      const y = window.scrollY + r.top - header - Math.max(0, (window.innerHeight - header - r.height) / 2);
+      window.scrollTo({ top: Math.max(0, y), behavior: smooth && !reduceMotion ? 'smooth' : 'auto' });
+    }
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href="#videos"]'); if (!a) return;
+      e.preventDefault(); e.stopPropagation(); centerVid(true); history.replaceState(null, '', '#videos');
+    }, true);
+    function vidSound() {   // the video autoplays muted; this turns the song on from the start
+      const el = document.getElementById('feat-video'); const b = document.getElementById('feat-btn');
+      el.muted = false; el.currentTime = 0; el.controls = true; el.play().catch(() => {}); b.hidden = true;
+      askTrack('video_sound_on', { video: vidCur().id });
+    }
+    function pickVid(k) {
+      vidSel = k; rerender('videos'); setupVidAutoplay();
+      const r = VID_ROLE[vidCur().id]; if (r) { activeRole = r; rerender('top'); applyRoleMarks(); } else { const t = document.querySelector('.hero-vids'); if (t) t.outerHTML = heroVidsHTML(T()); }
+      askTrack('video_switch', { video: vidCur().id });
     }
 
     /* ---------- what's new ---------- */
@@ -1848,7 +1979,7 @@ const ucVisuals = {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && askOpen) closeAsk(); });
 
     /* ---------- render orchestration ---------- */
-    const SECTIONS = { top: heroHTML, proof: proofHTML, usecases: useCasesHTML, overview: stepsHTML, surfaces: surfacesHTML, features: featuresHTML, architecture: architectureHTML, differentiation: costHTML, faq: faqHTML, whatsnew: whatsNewHTML };
+    const SECTIONS = { top: heroHTML, videos: videosHTML, proof: proofHTML, usecases: useCasesHTML, overview: stepsHTML, surfaces: surfacesHTML, features: featuresHTML, architecture: architectureHTML, differentiation: costHTML, faq: faqHTML, whatsnew: whatsNewHTML };
     function decorateExternalLinks(root) {
       const note = T().newTab;
       root.querySelectorAll('a[href^="http"]').forEach(a => {
@@ -1864,7 +1995,7 @@ const ucVisuals = {
       renderAsk();
       decorateExternalLinks(document.getElementById('main-content'));
       decorateExternalLinks(document.getElementById('site-footer'));
-      applyRoleMarks(); setupObserver(); maybeAutoplay();
+      applyRoleMarks(); setupObserver(); maybeAutoplay(); setupVidAutoplay();
     }
     function rerender(id) {
       const c = T(); const el = document.getElementById(id);
@@ -1961,7 +2092,8 @@ const ucVisuals = {
     navEl().addEventListener('scroll', updateNavEdges, { passive: true });
     window.addEventListener('resize', () => requestAnimationFrame(fitHeader));
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeader);
-    if (window.location.hash === '#ask') openAsk('link');   // links in emails can open the question panel directly
+    if (window.location.hash === '#ask') openAsk('link');
+    if (VID_PARAM || window.location.hash === '#videos') { setTimeout(() => centerVid(false), 250); setTimeout(() => centerVid(false), 900); }   // email links land with the video centred   // email links (?for=...) land on their video
     if (window.location.hash) { const t = document.querySelector(window.location.hash); if (t) requestAnimationFrame(() => t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })); }
 
   </script>
